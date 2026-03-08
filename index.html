@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filletia Organic</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f6f5;
+}
+
+header{
+background:#0f766e;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+nav{
+background:#134e4a;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:40px;
+max-width:1000px;
+margin:auto;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+button{
+background:#0f766e;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.ai-box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+#chatbox{
+height:200px;
+overflow:auto;
+border:1px solid #ccc;
+padding:10px;
+margin-bottom:10px;
+}
+
+footer{
+background:#134e4a;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Filletia Organic</h1>
+<p>Healthy Fish Fillet with AI Recommendation</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#produk">Produk</a>
+<a href="#ai">AI Menu</a>
+<a href="#chat">AI Chatbot</a>
+</nav>
+
+<section id="home">
+
+<h2>Tentang Filletia Organic</h2>
+
+<p>
+Filletia Organic adalah produk olahan ikan fillet berbumbu rempah alami tanpa bahan pengawet.
+Produk ini dirancang sebagai makanan sehat, praktis, dan bergizi tinggi bagi mahasiswa,
+keluarga, dan pekerja yang membutuhkan makanan cepat saji namun tetap sehat.
+</p>
+
+</section>
+
+<section id="produk">
+
+<h2>Produk Filletia</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>Fillet Lemon Herb</h3>
+<p>Fillet ikan dengan rasa lemon segar yang cocok untuk diet sehat.</p>
+</div>
+
+<div class="card">
+<h3>Fillet Rempah Nusantara</h3>
+<p>Fillet ikan dengan bumbu rempah tradisional khas Indonesia.</p>
+</div>
+
+<div class="card">
+<h3>Fillet Crispy Kids</h3>
+<p>Fillet ikan crispy yang disukai anak-anak dan mudah dimasak.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="ai">
+
+<h2>AI Rekomendasi Menu</h2>
+
+<div class="ai-box">
+
+<p>Pilih kebutuhan makanan:</p>
+
+<select id="need">
+
+<option value="">-- Pilih --</option>
+<option value="diet">Diet Sehat</option>
+<option value="anak">Menu Anak</option>
+<option value="praktis">Makanan Praktis</option>
+
+</select>
+
+<button onclick="recommendMenu()">Rekomendasikan</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+</section>
+
+<section id="chat">
+
+<h2>AI Chatbot Filletia</h2>
+
+<div class="ai-box">
+
+<div id="chatbox"></div>
+
+<input type="text" id="userInput" placeholder="Tanya tentang produk...">
+
+<button onclick="sendMessage()">Kirim</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Filletia Organic</p>
+
+</footer>
+
+<script>
+
+function recommendMenu(){
+
+let need=document.getElementById("need").value
+let result=document.getElementById("result")
+
+if(need=="diet"){
+result.innerText="Rekomendasi: Fillet Lemon Herb"
+}
+
+else if(need=="anak"){
+result.innerText="Rekomendasi: Fillet Crispy Kids"
+}
+
+else if(need=="praktis"){
+result.innerText="Rekomendasi: Fillet Rempah Nusantara"
+}
+
+else{
+result.innerText="Silakan pilih kebutuhan."
+}
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("userInput").value
+let chatbox=document.getElementById("chatbox")
+
+chatbox.innerHTML += "<p><b>Anda:</b> "+input+"</p>"
+
+let reply=""
+
+if(input.toLowerCase().includes("anak")){
+reply="Kami rekomendasikan Fillet Crispy Kids."
+}
+
+else if(input.toLowerCase().includes("diet")){
+reply="Coba Fillet Lemon Herb yang cocok untuk diet sehat."
+}
+
+else if(input.toLowerCase().includes("menu")){
+reply="Kami memiliki Lemon Herb, Rempah Nusantara, dan Crispy Kids."
+}
+
+else{
+reply="Filletia Organic adalah fillet ikan sehat tanpa pengawet."
+}
+
+chatbox.innerHTML += "<p><b>Filletia AI:</b> "+reply+"</p>"
+
+document.getElementById("userInput").value=""
+
+}
+
+</script>
+
+</body>
+</html>
